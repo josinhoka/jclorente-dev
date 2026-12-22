@@ -14,7 +14,7 @@ export default function HeroSection({ lang }: { lang: Lang }) {
       </div>
 
       {/* Nombre con un degradado suave del color de los títulos al gris */}
-      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight mt-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-fg to-subtle">
+      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-balance mt-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-fg to-subtle">
         {profile.name}
       </h1>
 

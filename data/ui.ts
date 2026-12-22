@@ -22,7 +22,7 @@ const es = {
     switchTo: "Ver en inglés",
   },
   meta: {
-    siteTitle: "José Carlos Lorente · Desarrollador full stack con IA",
+    siteTitle: "José Carlos Lorente · Desarrollador backend y full stack",
     titleTemplate: "%s · José Carlos Lorente",
   },
   home: {
@@ -145,7 +145,7 @@ const en: Dictionary = {
     switchTo: "Ver en español",
   },
   meta: {
-    siteTitle: "José Carlos Lorente · Full Stack Developer with AI",
+    siteTitle: "José Carlos Lorente · Backend & Full Stack Developer",
     titleTemplate: "%s · José Carlos Lorente",
   },
   home: {

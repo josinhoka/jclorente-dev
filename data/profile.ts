@@ -6,8 +6,8 @@ export const profile = {
   shortName: "José Carlos Lorente",
 
   headline: {
-    es: "Desarrollador full stack con IA",
-    en: "Full Stack Developer with AI",
+    es: "Desarrollador backend y full\u00A0stack\u00A0· IA\u00A0aplicada\u00A0· Ciberseguridad",
+    en: "Backend & Full\u00A0Stack\u00A0Developer\u00A0· Applied\u00A0AI\u00A0· Cybersecurity",
   } satisfies L,
 
   description: {

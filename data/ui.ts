@@ -49,31 +49,31 @@ const es = {
     howIWork: "Cómo trabajo con IA",
     ai: {
       title: "Cómo trabajo con IA",
-      intro: "Uso Claude Code en todos mis proyectos, incluido este portfolio. Este es el proceso que sigo con cada cambio.",
+      intro: "Uso Claude Code en todos mis proyectos, incluido este portfolio. Así trabajo, desde que empieza un proyecto hasta que lo mantengo.",
       steps: [
         {
-          title: "Parto de una petición concreta",
-          text: "Un aviso enviado desde la propia app, una queja («en el móvil no cabe») o una idea de quien la usa.",
+          title: "Parto de una idea",
+          text: "Fijo el objetivo: qué tiene que resolver o conseguir. Después elijo la arquitectura (en 7rings, un procesador de audios en Python y una app en Java que comparten la base de datos) y preparo el entorno de trabajo y las skills de Claude Code.",
         },
         {
           title: "Cada proyecto tiene un CLAUDE.md",
-          text: "Recoge la arquitectura, las decisiones tomadas y los fallos conocidos. Claude Code lo lee al empezar cada sesión, y cualquier persona del equipo también puede leerlo.",
+          text: "Recoge la arquitectura, las decisiones tomadas y los fallos conocidos. Claude Code lo lee al empezar cada sesión, y cualquier persona del equipo también puede leerlo. Cada cambio queda además explicado en su commit.",
         },
         {
           title: "Lo que se repite, lo escribo como skill",
-          text: "Por ejemplo, resolver-incidencias: leer el aviso, reproducirlo, corregirlo, probarlo y cerrarlo.",
+          text: "Por ejemplo, resolver\u2011incidencias en 7rings recoge el ciclo completo de un aviso, desde que alguien lo envía desde la app hasta que queda resuelto y cerrado: reproducirlo, corregirlo, probarlo y cerrarlo. Las creo con skill\u2011creator.",
+        },
+        {
+          title: "Cuando el proyecto crece, lo mapeo con graphify",
+          text: "Cuando el código empieza a crecer, genero con graphify un grafo del proyecto: qué archivos, clases y funciones se relacionan entre sí. Claude Code lo consulta para ir directo a la parte que afecta a cada cambio, sin recorrer todo el código. Lo uso en 7rings y en Waterman.",
         },
         {
           title: "Pruebo antes de publicar",
-          text: "Tests automáticos en cada cambio y una pasada en navegador con Playwright, con capturas en PC y móvil.",
+          text: "Tests automáticos en cada cambio, y la app la reviso yo. Cuando Claude Code necesita ver la pantalla, le doy un navegador con Playwright para que compruebe el resultado él mismo, en vez de enviarle capturas.",
         },
         {
           title: "Cuido los datos",
           text: "Copia de la base de datos antes de tocarla, contraseñas fuera del código, un perfil de pruebas para no tocar datos reales y cada componente escribe solo en sus tablas.",
-        },
-        {
-          title: "Lo dejo documentado",
-          text: "Cada cambio queda explicado en el commit y en la documentación del proyecto.",
         },
       ],
     },
@@ -172,31 +172,31 @@ const en: Dictionary = {
     howIWork: "How I work with AI",
     ai: {
       title: "How I work with AI",
-      intro: "I use Claude Code on all my projects, this portfolio included. This is the process I follow for every change.",
+      intro: "I use Claude Code on all my projects, this portfolio included. This is how I work, from the start of a project to its maintenance.",
       steps: [
         {
-          title: "I start from a concrete request",
-          text: "A report sent from inside the app, a complaint (\"it doesn't fit on my phone\") or an idea from someone who uses it.",
+          title: "I start from an idea",
+          text: "I set the goal: what it has to solve or achieve. Then I choose the architecture (in 7rings, an audio processor in Python and a Java app sharing one database) and set up the working environment and the Claude Code skills.",
         },
         {
           title: "Every project has a CLAUDE.md",
-          text: "It records the architecture, the decisions made and the known pitfalls. Claude Code reads it at the start of every session, and anyone on the team can read it too.",
+          text: "It records the architecture, the decisions made and the known pitfalls. Claude Code reads it at the start of every session, and anyone on the team can read it too. Every change is also explained in its commit.",
         },
         {
           title: "What repeats becomes a skill",
-          text: "For example, resolver-incidencias (resolve reports): read the report, reproduce it, fix it, test it and close it.",
+          text: "For example, resolver\u2011incidencias (resolve reports) in 7rings covers the full life of a report, from the moment someone sends it from the app until it is resolved and closed: reproduce it, fix it, test it and close it. I build skills with skill\u2011creator.",
+        },
+        {
+          title: "As the project grows, I map it with graphify",
+          text: "When the code starts to grow, I use graphify to build a graph of the project: which files, classes and functions relate to each other. Claude Code queries it to go straight to the part each change affects, without reading through the whole codebase. I use it in 7rings and Waterman.",
         },
         {
           title: "I test before shipping",
-          text: "Automated tests on every change and a browser pass with Playwright, with screenshots on desktop and mobile.",
+          text: "Automated tests on every change, and I review the app myself. When Claude Code needs to see the screen, I give it a browser with Playwright so it can check the result on its own, instead of me sending it screenshots.",
         },
         {
           title: "I look after the data",
           text: "A database backup before touching it, passwords kept out of the code, a test profile so real data stays untouched, and each component writes only to its own tables.",
-        },
-        {
-          title: "I document it",
-          text: "Every change is explained in the commit and in the project's documentation.",
         },
       ],
     },

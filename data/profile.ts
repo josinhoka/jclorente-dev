@@ -10,12 +10,17 @@ export const profile = {
     en: "Backend & Full\u00A0Stack\u00A0Developer\u00A0· Applied\u00A0AI\u00A0· Cybersecurity",
   } satisfies L,
 
-  description: {
-    es: "Desarrollo aplicaciones web con Java, Laravel y Python usando Claude Code, y cada cambio pasa por tests y una prueba en navegador antes de publicarse. Antes, ocho años en sistemas y soporte para Inditex y General Electric.",
-    en: "I build web applications with Java, Laravel and Python using Claude Code, and every change goes through tests and a browser check before it ships. Before that, eight years in systems and support for Inditex and General Electric.",
+  degree: {
+    es: "Ingeniero Técnico en Informática de Gestión",
+    en: "Technical Engineer in Computer Science (Business Information Systems)",
   } satisfies L,
 
-  tagline: "Java · Spring Boot · PHP · Laravel · Python · TypeScript · Next.js",
+  description: {
+    es: "Mi trayectoria combina el desarrollo de software con la experiencia en sistemas y entornos empresariales. Trabajo en proyectos de aplicaciones backend, automatización e integración de servicios, mientras amplío mis conocimientos en ciberseguridad y tecnologías de inteligencia artificial.",
+    en: "My background combines software development with experience in systems and enterprise environments. I work on backend applications, automation and service integration, while expanding my knowledge of cybersecurity and artificial intelligence.",
+  } satisfies L,
+
+  tagline: "Java · Spring Boot · PHP · Laravel · Python · Linux · TypeScript · Next.js",
 
   github: "https://github.com/josinhoka",
 

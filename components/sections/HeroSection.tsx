@@ -22,6 +22,8 @@ export default function HeroSection({ lang }: { lang: Lang }) {
         {profile.headline[lang]}
       </p>
 
+      <p className="mt-3 text-base md:text-lg text-subtle">{profile.degree[lang]}</p>
+
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
         {profile.description[lang]}
       </p>

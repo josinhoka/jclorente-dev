@@ -5,13 +5,14 @@ import AnimatedSection
   from "./AnimatedSection";
 
 interface ProjectOverviewProps {
+  title: string;
 
   description: string;
 
 }
 
 export default function ProjectOverview({
-  description,
+  title, description,
 }: ProjectOverviewProps) {
 
   return (
@@ -25,13 +26,13 @@ export default function ProjectOverview({
       >
 
         <SectionTitle
-          title="Overview"
+          title={title}
         />
 
         <p
           className="
             mt-6
-            text-slate-300
+            text-body
             text-lg
             leading-8
           "

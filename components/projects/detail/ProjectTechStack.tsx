@@ -5,13 +5,14 @@ import SectionTitle
   from "@/components/ui/SectionTitle";
 
 interface ProjectTechStackProps {
+  title: string;
 
   technologies: string[];
 
 }
 
 export default function ProjectTechStack({
-  technologies,
+  title, technologies,
 }: ProjectTechStackProps) {
 
   return (
@@ -21,7 +22,7 @@ export default function ProjectTechStack({
       <section>
 
         <SectionTitle
-          title="Tech Stack"
+          title={title}
         />
 
         <div
@@ -46,9 +47,9 @@ export default function ProjectTechStack({
 
                 rounded
 
-                bg-slate-800
+                bg-surface-2
 
-                text-slate-200
+                text-fg-2
               "
             >
 

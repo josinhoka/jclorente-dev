@@ -5,13 +5,14 @@ import AnimatedSection
   from "./AnimatedSection";
 
 interface ProjectArchitectureProps {
+  title: string;
 
   architecture: string;
 
 }
 
 export default function ProjectArchitecture({
-  architecture,
+  title, architecture,
 }: ProjectArchitectureProps) {
 
   return (
@@ -21,13 +22,13 @@ export default function ProjectArchitecture({
       <section>
 
         <SectionTitle
-          title="Architecture"
+          title={title}
         />
 
         <p
           className="
             mt-6
-            text-slate-300
+            text-body
             leading-8
           "
         >

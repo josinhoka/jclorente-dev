@@ -1,47 +1,48 @@
+import Link from "next/link";
+import { AI_SECTION_ID } from "@/components/sections/AIWorkflowSection";
 import { profile } from "@/data/profile";
-import Link from "next/link"; // Usamos Link directamente para aplicar las nuevas clases
+import { getDictionary } from "@/data/ui";
+import { localePath, type Lang } from "@/lib/i18n";
 
-export default function HeroSection() {
+export default function HeroSection({ lang }: { lang: Lang }) {
+  const t = getDictionary(lang).home;
+
   return (
     <section className="py-20 md:py-28 max-w-4xl">
-      
-      {/* 1. Badge estilo "píldora" (muy común en Vercel/Linear) en lugar de texto plano */}
-      <div className="inline-flex items-center rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-sm font-medium text-sky-400 mb-6">
-        Portfolio
+      <div className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-medium text-accent mb-6">
+        {t.badge}
       </div>
 
-      {/* 2. Nombre con un sutil degradado de blanco a gris para darle profundidad */}
-      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight mt-4 text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-500">
+      {/* Nombre con un degradado suave del color de los títulos al gris */}
+      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight mt-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-fg to-subtle">
         {profile.name}
       </h1>
 
-      <h2 className="mt-6 text-2xl md:text-3xl text-slate-300 font-medium tracking-tight">
-        {profile.headline}
-      </h2>
-
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-        {profile.description}
+      <p className="mt-6 text-2xl md:text-3xl text-fg-2 font-medium tracking-tight">
+        {profile.headline[lang]}
       </p>
 
-      {/* 3. Botones actualizados: Primario de alto contraste y secundario "fantasma" */}
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        {profile.description[lang]}
+      </p>
+
+      <p className="mt-4 font-mono text-sm text-subtle">{profile.tagline}</p>
+
       <div className="mt-12 flex flex-col sm:flex-row gap-4">
-        
         <Link
-          href="/projects"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-slate-100 text-slate-900 font-medium hover:bg-white transition-colors duration-200"
+          href={localePath(lang, "/projects")}
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-fg text-bg font-medium hover:bg-fg-2 hover:text-bg transition-colors duration-200"
         >
-          View Projects
+          {t.viewProjects}
         </Link>
 
-        <Link
-          href="/experience"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-transparent border border-slate-700 text-slate-300 hover:bg-slate-800/50 hover:border-slate-600 transition-all duration-200"
+        <a
+          href={`#${AI_SECTION_ID}`}
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-line-2 text-body hover:bg-surface-2/50 transition-all duration-200"
         >
-          Experience
-        </Link>
-
+          {t.howIWork}
+        </a>
       </div>
-
     </section>
   );
 }

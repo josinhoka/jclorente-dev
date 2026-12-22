@@ -1,176 +1,57 @@
 "use client";
 
 import Link from "next/link";
-
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
-const links = [
+import { navLinks } from "./navLinks";
+import { getDictionary } from "@/data/ui";
+import { localePath, stripLang, type Lang } from "@/lib/i18n";
 
-{
-href:"/about",
-label:"About"
-},
+export default function MobileMenu({ lang }: { lang: Lang }) {
+  const [open, setOpen] = useState(false);
+  const path = stripLang(usePathname() || "/");
+  const dict = getDictionary(lang);
 
-{
-href:"/projects",
-label:"Projects"
-},
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
+        className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-2"
+      >
+        {open ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
+      </button>
 
-{
-href:"/experience",
-label:"Experience"
-},
+      {open && (
+        <>
+          <div onClick={() => setOpen(false)} className="md:hidden fixed inset-0 bg-black/40 z-40" />
 
-{
-href:"/contact",
-label:"Contact"
-}
-
-];
-
-export default function MobileMenu() {
-
-const [
-open,
-setOpen
-] = useState(false);
-
-return (
-
-<>
-
-<button
-
-onClick={()=>
-setOpen(
-!open
-)
-}
-
-className="
-md:hidden
-
-text-3xl
-
-text-slate-200
-"
-
->
-
-☰
-
-</button>
-
-{
-
-open && (
-
-<>
-
-<div
-
-onClick={()=>
-setOpen(
-false
-)
-}
-
-className="
-fixed
-
-inset-0
-
-bg-black/40
-
-z-40
-"
-/>
-
-<div
-
-className="
-fixed
-
-top-20
-
-left-5
-
-right-5
-
-rounded-2xl
-
-bg-slate-900
-
-border
-
-border-slate-800
-
-p-6
-
-space-y-6
-
-z-50
-"
-
->
-
-{
-
-links.map(
-(
-link
-)=>(
-
-<Link
-
-key={
-link.href
-}
-
-href={
-link.href
-}
-
-onClick={()=>
-setOpen(
-false
-)
-}
-
-className="
-block
-
-text-xl
-
-text-slate-200
-
-hover:text-sky-400
-"
-
->
-
-{
-link.label
-}
-
-</Link>
-
-)
-
-)
-
-}
-
-</div>
-
-</>
-
-)
-
-}
-
-</>
-
-);
-
+          <div
+            id="mobile-menu"
+            className="md:hidden fixed top-20 left-5 right-5 rounded-2xl bg-bg border border-line shadow-xl p-6 space-y-6 z-50"
+          >
+            {navLinks(dict).map((link) => {
+              const active = path === link.href || path.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={localePath(lang, link.href)}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`block text-xl ${active ? "text-accent" : "text-fg-2 hover:text-accent"}`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </>
+  );
 }

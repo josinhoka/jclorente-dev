@@ -1,8 +1,0 @@
-import RedirectPage from "@/components/RedirectPage";
-
-export default function Page() {
-
-    return (
-        <RedirectPage source="jc" />
-    );
-}

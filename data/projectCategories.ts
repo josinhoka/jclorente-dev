@@ -1,11 +1,12 @@
+import type { L } from "@/lib/i18n";
 import type { ProjectCategory } from "@/types/project";
 
-export const PROJECT_CATEGORIES: Record<ProjectCategory, string> = {
+export const PROJECT_CATEGORIES: Record<ProjectCategory, L> = {
+  ai: { es: "Aplicaciones con IA", en: "AI Applications" },
 
-  backend: "Backend Applications",
+  backend: { es: "Aplicaciones backend", en: "Backend Applications" },
 
-  automation: "Business Automation",
+  automation: { es: "Automatización de procesos", en: "Business Automation" },
 
-  engineering: "Software Engineering",
-
+  engineering: { es: "Ingeniería de software", en: "Software Engineering" },
 };

@@ -1,52 +1,109 @@
-// src/data/experience.ts
+import type { L, Lang } from "@/lib/i18n";
+import type { Experience, ExperienceEntry } from "@/types/experience";
 
-export const softwareExperience = [
+const software: ExperienceEntry[] = [
   {
-    company: "Personal & Technical Projects",
-    role: "Backend Developer & Architecture Designer",
+    company: { es: "Proyectos propios", en: "Personal Projects" },
+    role: {
+      es: "Desarrollador full stack con IA",
+      en: "Full Stack Developer with AI",
+    },
     start: "2024",
-    end: "Present",
+    end: "present",
     location: "Pto. Sagunto",
-    description: "Designed and implemented a distributed microservices ecosystem using **Java, Spring Boot, and Apache Kafka**, applying **Clean Architecture** and SOLID principles for high scalability. Developed a retro-style 2D game engine from scratch in **pure Java**, implementing the main game loop, synchronous state management, rendering, and optimized collision detection algorithms.",
-    technologies: ["Java", "Spring Boot", "Apache Kafka", "REST APIs", "SQL", "Git", "Clean Architecture"]
+    description: {
+      es: "Tres aplicaciones desarrolladas con **Claude Code**: **7rings** (aprendizaje de alemán, en uso diario en casa), **Waterman** (gestión de una escuela de deportes náuticos) y **Charla** (conversación por voz con IA local). Antes, una API con **Java, Spring Boot y Kafka** y un motor de juego 2D en Java puro.",
+      en: "Three applications built with **Claude Code**: **7rings** (German learning, used daily at home), **Waterman** (management for a water sports school) and **Charla** (voice conversation with a local AI). Before that, an API with **Java, Spring Boot and Kafka** and a 2D game engine in plain Java.",
+    },
+    technologies: ["Claude Code", "Java", "Spring Boot", "Laravel", "Python", "SQL", "Kafka", "Git"],
   },
   {
     company: "CINFO",
-    role: "Systems Administration & Web Support",
+    role: {
+      es: "Sistemas y soporte web",
+      en: "Systems Administration & Web Support",
+    },
     start: "2021",
     end: "2021",
     location: "La Coruña",
-    description: "Maintained, configured, and resolved incidents in high-availability web platforms and video streaming environments (Tiivii). Programmed automated cameras for online broadcasting events and managed corporate identities using LDAP.",
-    technologies: ["Linux", "Docker", "AWS", "PHP", "REST APIs", "LDAP"]
+    description: {
+      es: "**Resolución de incidencias** en la plataforma de vídeo Tiivii y en webs de alta disponibilidad. Despliegue de servicios en **Docker** sobre Linux, programación de cámaras automáticas para retransmisiones y gestión de usuarios con LDAP.",
+      en: "**Resolved incidents** on the Tiivii video platform and high-availability websites. Deployed services in **Docker** on Linux, programmed automated cameras for live broadcasts and managed users with LDAP.",
+    },
+    technologies: ["Linux", "Docker", "AWS", "PHP", "REST APIs", "LDAP"],
   },
   {
     company: "T-Systems / Inditex",
-    role: "Automation & Logistics Systems Engineer",
+    role: {
+      es: "Ingeniero de sistemas logísticos y automatización",
+      en: "Automation & Logistics Systems Engineer",
+    },
     start: "2015",
     end: "2020",
     location: "La Coruña",
-    description: "Supported and tuned critical Warehouse Management Systems (WMS) for global logistics platforms. Designed and developed an internal Java tool for automated stock position creation, **reducing response times from days to minutes** and eliminating manual errors. Automated operational tasks via scripting and monitored Linux server infrastructures.",
-    technologies: ["Java", "Spring Boot", "Linux", "DB2", "SQL", "Python", "Shell Scripting", "Jira"]
+    description: {
+      es: "Soporte a los sistemas de gestión de almacenes (SGA) de Inditex: **incidencias diarias con los equipos de almacén**. Desarrollé en Java una herramienta interna que crea las posiciones de stock con consultas SQL; su resolución pasó **de días a minutos**. Automaticé tareas con Python y AWK y supervisé servidores Red Hat Linux.",
+      en: "Supported Inditex's warehouse management systems (WMS): **daily incidents with warehouse teams**. I built an internal Java tool that creates stock positions with SQL queries; resolving them went **from days to minutes**. Automated tasks with Python and AWK and monitored Red Hat Linux servers.",
+    },
+    technologies: ["Java", "Spring Boot", "Red Hat Linux", "DB2", "SQL", "Python", "AWK", "Jira"],
   },
   {
     company: "Softtek / General Electric",
-    role: "Systems Administration & eBusiness Support",
+    role: {
+      es: "Sistemas y soporte eBusiness",
+      en: "Systems Administration & eBusiness Support",
+    },
     start: "2013",
     end: "2015",
     location: "La Coruña",
-    description: "Provided advanced support for global financial infrastructure applications. Designed and implemented database monitoring scripts and **complex SQL** queries for real-time monitoring of massive data loads, enabling early detection of bottlenecks and accelerating key report generation.",
-    technologies: ["SQL", "Oracle", "PowerShell", "Windows Server", "Excel"]
-  }
+    description: {
+      es: "Soporte a aplicaciones financieras de General Electric, coordinado con equipos de desarrollo en México y China. Escribí scripts de supervisión y **consultas SQL sobre Oracle** para detectar cuellos de botella en los procesos batch.",
+      en: "Supported General Electric financial applications, working with development teams in Mexico and China. Wrote monitoring scripts and **SQL queries on Oracle** to spot bottlenecks in batch processes.",
+    },
+    technologies: ["SQL", "Oracle", "PowerShell", "Windows Server", "Excel"],
+  },
 ];
 
-export const operationsExperience = [
+const operations: ExperienceEntry[] = [
   {
-    company: "Mallorca Kiteboarding & Sailing Federation",
-    role: "Sailing Sports Instructor & Logistics Coordinator",
+    company: { es: "Mallorca Kiteboarding y Federación de Vela", en: "Mallorca Kiteboarding & Sailing Federation" },
+    role: {
+      es: "Instructor de vela y coordinador logístico",
+      en: "Sailing Instructor & Logistics Coordinator",
+    },
     start: "2022",
     end: "2024",
-    location: "Various Locations",
-    description: "Leadership and management of highly diverse group dynamics in controlled-risk environments, optimizing safety ratios, performance, and stress management among students. Race Committee Assistant and Finish Line Manager in elite international competitions, notably the **'24 EUROPEAN Formula KITE Championship**. Responsible for timing coordination and operational logistics under intense weather and organizational pressure.",
-    technologies: ["Team Leadership", "Logistics", "Risk Management", "Event Coordination"]
-  }
+    location: { es: "Varias sedes", en: "Various locations" },
+    description: {
+      es: "Clases de vela y kite a grupos de distinto nivel. Coordinación logística en competiciones nacionales e internacionales; asistente del comité de regatas y responsable de la línea de llegada en el **Campeonato de Europa de Formula Kite 2024**.",
+      en: "Taught sailing and kitesurfing to groups of mixed levels. Handled logistics at national and international competitions; race committee assistant and finish line manager at the **2024 Formula Kite European Championship**.",
+    },
+    technologies: [
+      { es: "Formación", en: "Teaching" },
+      { es: "Logística", en: "Logistics" },
+      { es: "Comité de regatas", en: "Race Committee" },
+    ],
+  },
 ];
+
+const text = (value: string | L, lang: Lang) => (typeof value === "string" ? value : value[lang]);
+
+function localize(entry: ExperienceEntry, lang: Lang): Experience {
+  return {
+    company: text(entry.company, lang),
+    role: entry.role[lang],
+    start: entry.start,
+    end: entry.end,
+    location: text(entry.location, lang),
+    description: entry.description[lang],
+    technologies: entry.technologies.map((t) => text(t, lang)),
+  };
+}
+
+export function getSoftwareExperience(lang: Lang): Experience[] {
+  return software.map((e) => localize(e, lang));
+}
+
+export function getOperationsExperience(lang: Lang): Experience[] {
+  return operations.map((e) => localize(e, lang));
+}

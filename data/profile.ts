@@ -1,13 +1,21 @@
+import type { L } from "@/lib/i18n";
+
 export const profile = {
   name: "José Carlos Lorente García",
 
-  headline: "Backend & Software Developer",
+  shortName: "José Carlos Lorente",
 
-  tagline:
-    "Java • Spring Boot • PHP • Laravel",
+  headline: {
+    es: "Desarrollador full stack con IA",
+    en: "Full Stack Developer with AI",
+  } satisfies L,
 
-  description:
-    "From systems and operations to building software, APIs and digital products.",
+  description: {
+    es: "Desarrollo aplicaciones web con Java, Laravel y Python usando Claude Code, y cada cambio pasa por tests y una prueba en navegador antes de publicarse. Antes, ocho años en sistemas y soporte para Inditex y General Electric.",
+    en: "I build web applications with Java, Laravel and Python using Claude Code, and every change goes through tests and a browser check before it ships. Before that, eight years in systems and support for Inditex and General Electric.",
+  } satisfies L,
+
+  tagline: "Java · Spring Boot · PHP · Laravel · Python · TypeScript · Next.js",
 
   github: "https://github.com/josinhoka",
 
@@ -15,5 +23,8 @@ export const profile = {
 
   email: "josinhoka@gmail.com",
 
-  location: "Valencia, Spain"
+  location: {
+    es: "Valencia, España",
+    en: "Valencia, Spain",
+  } satisfies L,
 };

@@ -1,169 +1,65 @@
 "use client";
 
 import Link from "next/link";
-
-import MobileMenu from "./MobileMenu";
-
-import { profile } from "@/data/profile";
-
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-import Image from "next/image";
+import MobileMenu from "./MobileMenu";
+import ThemeToggle from "./ThemeToggle";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { navLinks } from "./navLinks";
+import { profile } from "@/data/profile";
+import { getDictionary } from "@/data/ui";
+import { localePath, stripLang, type Lang } from "@/lib/i18n";
 
-export default function Navbar() {
-
-  const pathname =
-    usePathname();
-
-  const links = [
-
-    {
-      href: "/projects",
-      label: "Projects"
-    },
-
-    {
-      href: "/experience",
-      label: "Experience"
-    },
-
-    {
-      href: "/about",
-      label: "About"
-    },
-
-    {
-      href: "/contact",
-      label: "Contact"
-    }
-
-  ];
+export default function Navbar({ lang }: { lang: Lang }) {
+  const path = stripLang(usePathname() || "/");
+  const dict = getDictionary(lang);
+  const links = navLinks(dict);
 
   return (
-
-    <header
-      className="
-        border-b
-        border-slate-800
-      "
-    >
-
+    <header className="border-b border-line">
       <nav
-        className="
-          max-w-6xl
-
-          mx-auto
-
-          px-5
-          sm:px-8
-
-          py-4
-
-          flex
-
-          justify-between
-
-          items-center
-        "
+        aria-label={dict.nav.main}
+        className="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex justify-between items-center gap-4"
       >
-
-        <Link
-
-          href="/"
-
-          className="
-            text-2xl
-
-            font-bold
-
-            hover:text-sky-400
-
-            transition
-          "
-
-        >
-
-          <Image src="/brand/logo.png"
-            alt={profile.name.split(" ").map((word) =>word[0]).slice(0,2).join("")}
+        <Link href={localePath(lang, "/")} aria-label={`${profile.name} · ${dict.nav.home}`}>
+          {/* El PNG trae su propio fondo oscuro: mismo tamaño en los dos modos (en oscuro se funde con la página,
+              en claro se ve como una baldosa), así la barra no cambia de alto al cambiar de tema. */}
+          <Image
+            src="/brand/logo.png"
+            alt=""
             width={60}
-            height={60}
-            className="
-            brightness-105
-            hover:scale-105
-            transition
-            "/>
-
+            height={40}
+            priority
+            className="block h-10 w-[60px] rounded-lg brightness-105 hover:scale-105 transition"
+          />
         </Link>
 
-        <div
-          className="
-            hidden
-
-            md:flex
-
-            gap-8
-          "
-        >
-
-          {
-
-            links.map(
-              (
-                link
-              ) => (
-
+        <div className="flex items-center gap-6 md:gap-8">
+          <div className="hidden md:flex gap-8">
+            {links.map((link) => {
+              const active = path === link.href || path.startsWith(`${link.href}/`);
+              return (
                 <Link
-
-                  key={
-                    link.href
-                  }
-
-                  href={
-                    link.href
-                  }
-
-                  className={`
-
-                    transition
-
-                    ${
-
-                      pathname ===
-                      link.href
-
-                      ?
-
-                      "text-sky-400"
-
-                      :
-
-                      "text-slate-300 hover:text-sky-400"
-
-                    }
-
-                  `}
-
+                  key={link.href}
+                  href={localePath(lang, link.href)}
+                  aria-current={active ? "page" : undefined}
+                  className={`transition ${active ? "text-accent" : "text-body hover:text-accent"}`}
                 >
-
-                  {
-                    link.label
-                  }
-
+                  {link.label}
                 </Link>
+              );
+            })}
+          </div>
 
-              )
-            )
-
-          }
-
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher lang={lang} />
+            <ThemeToggle lang={lang} />
+            <MobileMenu lang={lang} />
+          </div>
         </div>
-
-        <MobileMenu />
-
       </nav>
-
     </header>
-
   );
-
 }

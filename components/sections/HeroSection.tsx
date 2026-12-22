@@ -8,13 +8,9 @@ export default function HeroSection({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).home;
 
   return (
-    <section className="py-20 md:py-28 max-w-4xl">
-      <div className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-medium text-accent mb-6">
-        {t.badge}
-      </div>
-
+    <section className="pt-10 pb-16 md:pt-16 md:pb-24 max-w-4xl">
       {/* Nombre con un degradado suave del color de los títulos al gris */}
-      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-balance mt-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-fg to-subtle">
+      <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight text-balance pb-1 text-transparent bg-clip-text bg-gradient-to-r from-fg to-subtle">
         {profile.name}
       </h1>
 

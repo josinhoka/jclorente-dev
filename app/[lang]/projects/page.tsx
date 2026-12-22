@@ -25,8 +25,8 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
   const hrefs = Object.fromEntries(projects.map((p) => [p.slug, localePath(lang, `/projects/${p.slug}`)]));
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-12 md:px-8">
-      <div className="mb-16 pt-4 md:pt-8">
+    <main className="w-full min-w-0 max-w-5xl mx-auto py-12">
+      <div className="mb-16">
         <PageTitle title={t.title} />
 
         <div className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
@@ -37,7 +37,9 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
 
       <div className="space-y-16">
         {(Object.keys(PROJECT_CATEGORIES) as ProjectCategory[]).map((category) => {
-          const categoryProjects = projects.filter((p) => p.category === category);
+          // Destacados primero; dentro de cada grupo se mantiene el orden de getProjects (año y orden del array)
+          const inCategory = projects.filter((p) => p.category === category);
+          const categoryProjects = [...inCategory.filter((p) => p.featured), ...inCategory.filter((p) => !p.featured)];
           if (categoryProjects.length === 0) return null;
 
           return (

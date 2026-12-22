@@ -6,7 +6,7 @@ export default function ExperienceSnapshot({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).home;
 
   return (
-    <section className="py-20">
+    <section className="py-10 md:py-16">
       <SectionTitle title={t.whatIBring} />
 
       <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">

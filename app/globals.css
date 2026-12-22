@@ -62,6 +62,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* En PC, reservar siempre el hueco de la barra de scroll: así la página no se mueve de lado (ni el logo de la
+   barra) al pasar de una página corta, sin scroll, a una larga. En móvil la barra de scroll flota y no hace falta. */
+@media (min-width: 768px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--fg);

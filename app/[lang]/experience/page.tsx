@@ -43,8 +43,8 @@ export default async function ExperiencePage({ params }: PageProps<"/[lang]/expe
   const t = getDictionary(lang).experience;
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-12 md:px-8">
-      <div className="mb-16 md:mb-20 pt-4 md:pt-8">
+    <main className="w-full min-w-0 max-w-5xl mx-auto py-12">
+      <div className="mb-16 md:mb-20">
         <PageTitle title={t.title} />
 
         <div className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">

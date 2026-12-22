@@ -9,7 +9,7 @@ export default function AIWorkflowSection({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).home.ai;
 
   return (
-    <section id={AI_SECTION_ID} className="py-20 scroll-mt-8">
+    <section id={AI_SECTION_ID} className="py-10 md:py-16 scroll-mt-24">
       <SectionTitle title={t.title} />
       <p className="max-w-2xl text-muted leading-relaxed">{t.intro}</p>
 

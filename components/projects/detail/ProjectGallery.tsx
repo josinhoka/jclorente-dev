@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import SectionTitle from "@/components/ui/SectionTitle";
+import CarouselDots from "@/components/ui/CarouselDots";
+import { carouselArrowClass, useCarousel } from "@/components/ui/useCarousel";
 import AnimatedSection from "./AnimatedSection";
 
 interface ProjectGalleryProps {
@@ -28,7 +30,6 @@ export default function ProjectGallery({
   shape = "wide",
 }: ProjectGalleryProps) {
   const phone = shape === "phone";
-  const scrollRef = useRef<HTMLDivElement>(null);
   // Imagen ampliada: un <dialog> nativo (Esc lo cierra y atrapa el foco)
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -39,18 +40,9 @@ export default function ProjectGallery({
     dialogRef.current?.showModal();
   };
 
+  const { ref: rowRef, update, overflow, atStart, atEnd, page, goTo, isVisible } = useCarousel();
+
   if (!images || images.length === 0) return null;
-
-  // Solo activamos el carrusel si no caben todas a la vez (2 apaisadas o 3 de móvil)
-  const hasCarousel = images.length > (phone ? 3 : 2);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const { clientWidth, scrollLeft } = scrollRef.current;
-      const scrollTo = direction === "left" ? scrollLeft - clientWidth : scrollLeft + clientWidth;
-      scrollRef.current.scrollTo({ left: scrollTo, behavior: "smooth" });
-    }
-  };
 
   return (
     <AnimatedSection>
@@ -61,10 +53,11 @@ export default function ProjectGallery({
         <div className="relative mt-8">
           
           {/* Botón Izquierdo */}
-          {hasCarousel && (
-            <button 
-              onClick={() => scroll("left")}
-              className="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 z-20 p-2 bg-bg border border-line-2 rounded-full text-body hover:text-accent hover:border-accent hover:bg-surface-2 transition-all shadow-lg opacity-0 md:group-hover/carousel:opacity-100 hidden md:flex items-center justify-center"
+          {overflow && (
+            <button
+              onClick={() => page("left")}
+              disabled={atStart}
+              className={`${carouselArrowClass} -left-5`}
               aria-label={labels.left}
             >
               <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -73,7 +66,8 @@ export default function ProjectGallery({
 
           {/* Contenedor del Carrusel (Misma lógica que en Projects) */}
           <div 
-            ref={scrollRef}
+            ref={rowRef}
+            onScroll={update}
             className="flex flex-row flex-nowrap overflow-x-auto gap-6 snap-x snap-mandatory py-4 -my-4 [&::-webkit-scrollbar]:hidden"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
@@ -122,10 +116,11 @@ export default function ProjectGallery({
           </div>
 
           {/* Botón Derecho */}
-          {hasCarousel && (
-            <button 
-              onClick={() => scroll("right")}
-              className="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-20 p-2 bg-bg border border-line-2 rounded-full text-body hover:text-accent hover:border-accent hover:bg-surface-2 transition-all shadow-lg opacity-0 md:group-hover/carousel:opacity-100 hidden md:flex items-center justify-center"
+          {overflow && (
+            <button
+              onClick={() => page("right")}
+              disabled={atEnd}
+              className={`${carouselArrowClass} -right-5`}
               aria-label={labels.right}
             >
               <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
@@ -133,6 +128,8 @@ export default function ProjectGallery({
           )}
 
         </div>
+
+        {overflow && <CarouselDots labels={images.map((_, i) => caption(i))} isVisible={isVisible} goTo={goTo} />}
 
         <dialog
           ref={dialogRef}

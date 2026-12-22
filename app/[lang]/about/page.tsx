@@ -18,7 +18,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const content = about[lang];
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-12 md:px-8">
+    <main className="w-full min-w-0 max-w-5xl mx-auto py-12">
       <PageTitle title={content.title} />
 
       <div className="mt-10 space-y-8 max-w-3xl">

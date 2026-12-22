@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/data/ui";
 import { locales, localePath, stripLang, type Lang } from "@/lib/i18n";
 
 // ES | EN: enlaza a la misma página en el otro idioma.
+// Con <a> y no con <Link>: cada idioma tiene su propio layout raíz (app/[lang]/layout.tsx), así que cambiar de
+// idioma es cargar una página nueva. Con <Link>, React pintaba el layout nuevo en el navegador, con el script del
+// tema dentro, y en desarrollo avisaba de que un <script> pintado así no se ejecuta.
 export default function LanguageSwitcher({ lang }: { lang: Lang }) {
   const path = stripLang(usePathname() || "/");
   const t = getDictionary(lang).language;
@@ -26,7 +28,7 @@ export default function LanguageSwitcher({ lang }: { lang: Lang }) {
             {l}
           </span>
         ) : (
-          <Link
+          <a
             key={l}
             href={localePath(l, path)}
             hrefLang={l}
@@ -35,7 +37,7 @@ export default function LanguageSwitcher({ lang }: { lang: Lang }) {
             className="rounded-md px-2 py-1.5 uppercase text-muted hover:text-accent"
           >
             {l}
-          </Link>
+          </a>
         ),
       )}
     </div>

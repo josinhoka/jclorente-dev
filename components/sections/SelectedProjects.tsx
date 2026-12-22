@@ -13,7 +13,7 @@ export default function SelectedProjects({ lang }: { lang: Lang }) {
   if (featured.length === 0) return null;
 
   return (
-    <section className="mt-20 animate-fade-in">
+    <section className="py-10 md:py-16 animate-fade-in">
       <SectionTitle title={t.selectedProjects} />
 
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">

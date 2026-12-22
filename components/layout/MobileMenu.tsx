@@ -29,7 +29,7 @@ export default function MobileMenu({ lang }: { lang: Lang }) {
 
       {open && (
         <>
-          <div onClick={() => setOpen(false)} className="md:hidden fixed inset-0 bg-black/40 z-40" />
+          <div onClick={() => setOpen(false)} className="md:hidden fixed inset-x-0 bottom-0 top-[73px] bg-black/40 z-40" />
 
           <div
             id="mobile-menu"

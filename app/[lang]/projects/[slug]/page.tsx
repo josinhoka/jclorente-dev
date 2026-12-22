@@ -41,7 +41,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
   const tp = getDictionary(lang).projects;
 
   return (
-    <main className="w-full max-w-4xl mx-auto py-12 px-6 md:px-8">
+    <main className="w-full min-w-0 max-w-4xl mx-auto py-12">
       <Link
         href={localePath(lang, "/projects")}
         className="group inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent transition-colors mb-12"

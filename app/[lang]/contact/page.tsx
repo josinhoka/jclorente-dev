@@ -21,7 +21,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const linkClass = "hover:text-accent transition";
 
   return (
-    <main className="max-w-5xl mx-auto px-6 py-12 md:px-8">
+    <main className="w-full min-w-0 max-w-5xl mx-auto py-12">
       <PageTitle title={t.title} />
 
       <p className="mt-8 max-w-2xl text-body text-lg">{t.text}</p>

@@ -67,6 +67,9 @@ oscuro, español e inglés).
 - **React no escribe el atributo `muted` de `<video>` en el HTML**, y sin él el navegador bloquea el autoplay:
   `ProjectVideo` silencia y arranca el vídeo desde un efecto (y no lo arranca con `prefers-reduced-motion`).
 - En desarrollo, la 404 muestra el aviso «Encountered a script tag» por el script del tema. En producción no sale.
+- El cambio de idioma (`LanguageSwitcher`) usa `<a>`, no `<Link>`: cada idioma tiene su propio layout raíz y, con
+  `<Link>`, React pintaba ese layout en el cliente y avisaba del mismo «Encountered a script tag».
+- Los carruseles (proyectos y galerías) comparten `components/ui/useCarousel.ts` y `CarouselDots`.
 - Tras añadir un proyecto, `pnpm dev` puede dar 404 la primera vez en su ruta (lista de parámetros en caché).
 - El logo (`public/brand/logo.png`) trae fondo oscuro propio: no ponerle relleno solo en un tema, o la barra
   cambia de alto al cambiar de tema.

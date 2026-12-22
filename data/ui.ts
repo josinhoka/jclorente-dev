@@ -26,7 +26,6 @@ const es = {
     titleTemplate: "%s · José Carlos Lorente",
   },
   home: {
-    badge: "Portfolio",
     viewProjects: "Ver proyectos",
     experience: "Experiencia",
     whatIBring: "Lo que aporto",
@@ -149,7 +148,6 @@ const en: Dictionary = {
     titleTemplate: "%s · José Carlos Lorente",
   },
   home: {
-    badge: "Portfolio",
     viewProjects: "View projects",
     experience: "Experience",
     whatIBring: "What I Bring",

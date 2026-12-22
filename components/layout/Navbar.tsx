@@ -18,7 +18,7 @@ export default function Navbar({ lang }: { lang: Lang }) {
   const links = navLinks(dict);
 
   return (
-    <header className="border-b border-line">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-md">
       <nav
         aria-label={dict.nav.main}
         className="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex justify-between items-center gap-4"

@@ -347,15 +347,82 @@ const entries: ProjectEntry[] = [
   },
 
   {
-    slug: "frogger",
-    title: { es: "Frogger", en: "Frogger" },
+    slug: "froggy",
+    title: { es: "Froggy · de 2008 a la IA", en: "Froggy · from 2008 to AI" },
     description: {
-      es: "Práctica de la universidad: un juego de cruzar carreteras en Java con Swing y diseño orientado a objetos.",
-      en: "University assignment: a road-crossing game in Java with Swing and object-oriented design.",
+      es: "Mi práctica de Java de 2008 y dos versiones nuevas hechas en 2026 con Claude Code a partir del mismo código, cada una con un solo prompt y unos 16 minutos de trabajo del agente. Las tres están en ramas del mismo repositorio para compararlas.",
+      en: "My 2008 Java assignment and two new versions built in 2026 with Claude Code from the same code, each from a single prompt and about 16 minutes of agent work. All three live in branches of the same repository so they can be compared.",
     },
-    technologies: ["Java", "Swing"],
+    status: { es: "Original de 2008 · versiones con IA de 2026", en: "Original from 2008 · AI versions from 2026" },
+    sections: {
+      es: [
+        {
+          title: "Tres versiones del mismo juego",
+          body: "En 2008 programé este juego como práctica de la universidad, en Java 1.6 con Swing, y me llevó unas dos semanas. En 2026 lo subí tal cual a GitHub y le pedí a Claude Code dos versiones nuevas, cada una con un solo prompt. Claude Code tardó unos 16 minutos en cada una, incluidas la compilación, las pruebas y un commit por cada hito.\n\n- **2008 · `main`.** Java 1.6 y Swing. Cinco coches, cada uno en su propio hilo, y la velocidad atada a `sleep(40)`. Una vida, un solo cruce y muchas horas de tutorías.\n- **Modernización · `modernizacion-ia`.** Java 21 con Maven, el modelo del juego separado de Swing y un único bucle de paso fijo (1/120 s) en lugar de un hilo por coche. Añade pantallas de inicio y pausa, niveles de 4 a 8 carriles, 3 vidas, récord guardado y 29 pruebas. Los gráficos y los sonidos son los de 2008.\n- **Salto audiovisual · `modernizacion-ia-audiovisual`.** Los vehículos, el escenario, la tipografía y el sonido (un sintetizador de 8 bits) se generan por código, sin ningún archivo de imagen ni de sonido. Añade partículas, textos flotantes, combos, relojes de tiempo extra, tabla de los 5 mejores récords y 41 pruebas.\n\nEl código de 2008 sigue intacto en `main`, y el historial de cada rama muestra los cambios paso a paso.",
+        },
+        {
+          title: "Comparativa",
+          body: "| | 2008 | Modernización | Audiovisual |\n|---|---|---|---|\n| Java | 1.6 | 21 | 21 |\n| Movimiento | Un hilo por coche | Un bucle de paso fijo | Igual |\n| Objetivo | Cruzar una vez | Niveles y récord | Niveles, combos y 5 mejores récords |\n| Vidas | 1 | 3 | 3 |\n| Archivos de imagen y sonido | 12 | 12 | 0 |\n| Pruebas | 0 | 29 | 41 |\n| Tiempo de desarrollo | Unas 2 semanas (yo) | Unos 16 min (Claude Code) | Unos 16 min (Claude Code) |\n\n![Las tres versiones, de izquierda a derecha: 2008, modernización y salto audiovisual](/images/projects/froggy/comparativa.webp)",
+        },
+      ],
+      en: [
+        {
+          title: "Three versions of the same game",
+          body: "In 2008 I wrote this game as a university assignment, in Java 1.6 with Swing, and it took me about two weeks. In 2026 I pushed it to GitHub unchanged and asked Claude Code for two new versions, each from a single prompt. Claude Code took about 16 minutes for each one, including compiling, testing and a commit per milestone.\n\n- **2008 · `main`.** Java 1.6 and Swing. Five cars, each on its own thread, and the speed tied to `sleep(40)`. One life, a single crossing and many hours of tutor meetings.\n- **Modernisation · `modernizacion-ia`.** Java 21 with Maven, the game model separated from Swing and a single fixed-step loop (1/120 s) instead of one thread per car. Adds start and pause screens, levels with 4 to 8 lanes, 3 lives, a saved high score and 29 tests. The graphics and sounds are the 2008 ones.\n- **Audiovisual leap · `modernizacion-ia-audiovisual`.** Vehicles, scenery, typeface and sound (an 8-bit synthesizer) are generated in code, with no image or sound files at all. Adds particles, floating texts, combos, extra-time clocks, a top-5 high score table and 41 tests.\n\nThe 2008 code is untouched in `main`, and each branch's history shows the changes step by step.",
+        },
+        {
+          title: "Comparison",
+          body: "| | 2008 | Modernisation | Audiovisual |\n|---|---|---|---|\n| Java | 1.6 | 21 | 21 |\n| Movement | One thread per car | One fixed-step loop | Same |\n| Goal | Cross once | Levels and high score | Levels, combos and top-5 scores |\n| Lives | 1 | 3 | 3 |\n| Image and sound files | 12 | 12 | 0 |\n| Tests | 0 | 29 | 41 |\n| Development time | About 2 weeks (me) | About 16 min (Claude Code) | About 16 min (Claude Code) |\n\n![The three versions, left to right: 2008, modernisation and audiovisual leap](/images/projects/froggy/comparativa.webp)",
+        },
+      ],
+    },
+    prompts: {
+      intro: {
+        es: "Estos son los dos prompts, tal cual los escribí. Claude Code los ejecutó de principio a fin.",
+        en: "These are the two prompts exactly as I wrote them (in Spanish). Claude Code carried each one out from start to finish.",
+      },
+      items: [
+        {
+          title: { es: "Prompt 1 · modernización", en: "Prompt 1 · modernisation" },
+          branch: "modernizacion-ia",
+          duration: { es: "unos 16 minutos", en: "about 16 minutes" },
+          text: "Ahora crea y cámbiate a una nueva rama llamada `modernizacion-ia` a partir de `main`.\n\nEn esta rama quiero demostrar lo que un agente de IA actual puede hacer partiendo de esta práctica de 2008:\n1. Analiza la arquitectura original en `src/frogger/` (clases Main, Juego, Rana, Coche y el sistema de eventos PosicionXListener/PosicionXEvent).\n2. Moderniza el código a Java 21+ con una arquitectura limpia (separando lógica del juego, renderizado y entrada de teclado), corrigiendo posibles problemas de concurrencia o refresco de pantalla, pero reutilizando los sprites GIF y sonidos WAV originales.\n3. Añade mejoras jugables modernas: pantalla de inicio/pausa, sistema de puntuación y récord persistente, niveles de dificultad progresivos (más velocidad/carriles) y una HUD limpia.\n4. Incluye un script o configuración (Maven/Gradle o script actualizado) para compilarlo y ejecutarlo fácilmente hoy en día, y actualiza el `README.md` con una tabla comparativa detallada entre la versión de 2008 (`main`) y esta versión (`modernizacion-ia`).\n\nVe paso a paso, verifica que compila sin errores y haz commits separados por cada hito importante.",
+        },
+        {
+          title: { es: "Prompt 2 · salto audiovisual", en: "Prompt 2 · audiovisual leap" },
+          branch: "modernizacion-ia-audiovisual",
+          duration: { es: "unos 16 minutos", en: "about 16 minutes" },
+          text: "Ahora crea y cámbiate a una nueva rama llamada `modernizacion-ia-audiovisual` a partir de la actual : `modernizacion-ia`.\nPartiendo del estado actual de esta rama, quiero dar un salto audiovisual completo y dejar atrás los recursos estáticos (GIFs y WAVs) de 2008:\n\n1. Rediseño visual procedural (Java2D / Graphics2D):\n   - Reemplaza los sprites GIF de los coches por vehículos vectoriales dibujados por código con detalle (carrocería, parabrisas, faros delanteros con haz de luz, luces de freno, ruedas y distintos tipos: deportivos, camiones o taxis de diferentes colores).\n   - Mejora la carretera y el entorno: añade textura de asfalto, arcenes con relieve, marcas viales más realistas, vegetación o nenúfares animados en la meta y un efecto visual de explosión/partículas cuando la rana es atropellada.\n\n2. Mensajes y feedback visual dinámico:\n   - Añade textos flotantes animados en pantalla (+100 pts, ¡TIEMPO EXTRA!, ¡COMBO!, ¡APLASTADA!) que suban y se desvanezcan suavemente.\n   - Crea pantallas con estilo arcade (Inicio con controles y tabla de récords, Pausa translúcida y Game Over con resumen de estadísticas de la partida) usando una tipografía y paleta de colores coherentes.\n\n3. Sonidos sintetizados (8-bit Chiptune por código):\n   - Sustituye los antiguos archivos .wav generando efectos de sonido retro en tiempo real mediante `javax.sound.sampled` (salto, choque, moneda/puntos, subida de nivel y una breve melodía de victoria/derrota), e incluye una tecla (M) para silenciar/activar el audio.\n\n4. Cierre y comparativa:\n   - Verifica que todo compila y funciona fluido a 60 FPS sin depender de ningún archivo externo .gif o .wav.\n   - Haz commits separados por bloque (gráficos, interfaz/mensajes y audio) y actualiza el `README.md` documentando esta segunda evolución.",
+        },
+      ],
+    },
+    video: {
+      src: "/images/projects/froggy/audiovisual/gameplay.mp4",
+      poster: "/images/projects/froggy/audiovisual/gameplay-poster.webp",
+    },
+    galleries: [
+      {
+        title: { es: "Capturas · 2008", en: "Screenshots · 2008" },
+        images: ["/images/projects/froggy/2008/partida.webp", "/images/projects/froggy/2008/cruzando.webp"],
+        captions: { es: ["La rana en la acera antes de cruzar", "La rana cruza entre los coches"], en: ["The frog on the pavement before crossing", "The frog crossing between cars"] },
+      },
+      {
+        title: { es: "Capturas · modernización", en: "Screenshots · modernisation" },
+        images: ["/images/projects/froggy/modernizacion/inicio.webp", "/images/projects/froggy/modernizacion/partida.webp", "/images/projects/froggy/modernizacion/pausa.webp", "/images/projects/froggy/modernizacion/atropello.webp"],
+        captions: { es: ["Pantalla de inicio", "Partida en el nivel 3", "Pantalla de pausa", "La rana atropellada"], en: ["Start screen", "Playing level 3", "Pause screen", "The frog run over"] },
+        shape: "tall",
+      },
+      {
+        title: { es: "Capturas · salto audiovisual", en: "Screenshots · audiovisual leap" },
+        images: ["/images/projects/froggy/audiovisual/inicio.webp", "/images/projects/froggy/audiovisual/partida-combo.webp", "/images/projects/froggy/audiovisual/tiempo-extra.webp", "/images/projects/froggy/audiovisual/pausa.webp", "/images/projects/froggy/audiovisual/nivel-superado.webp", "/images/projects/froggy/audiovisual/atropello.webp", "/images/projects/froggy/audiovisual/game-over.webp"],
+        captions: { es: ["Pantalla de inicio con récords y controles", "Combo de cinco avances en el nivel 4", "La rana recoge un reloj de tiempo extra", "Pantalla de pausa", "Nivel superado", "La rana atropellada", "Fin de partida con el resumen"], en: ["Start screen with high scores and controls", "Five-hop combo on level 4", "The frog picks up an extra-time clock", "Pause screen", "Level complete", "The frog run over", "Game over with the summary"] },
+        shape: "tall",
+      },
+    ],
+    technologies: ["Java 21", "Java 1.6", "Swing", "Java2D", "javax.sound", "Maven", "JUnit 5", "Claude Code"],
     featured: false,
-    year: "2008",
+    year: "2026",
+    github: "https://github.com/josinhoka/froggy-2008-vs-ai",
     category: "engineering",
   },
 ];
@@ -381,6 +448,22 @@ function localize(entry: ProjectEntry, lang: Lang): Project {
     imageShape: entry.imageShape,
     captions: entry.captions?.[lang],
     video: entry.video,
+    videos: entry.videos?.map((v) => ({ src: v.src, poster: v.poster, caption: v.caption?.[lang] })),
+    galleries: entry.galleries?.map((g) => ({
+      title: g.title[lang],
+      images: g.images,
+      captions: g.captions?.[lang],
+      shape: g.shape,
+    })),
+    prompts: entry.prompts && {
+      intro: entry.prompts.intro[lang],
+      items: entry.prompts.items.map((p) => ({
+        title: p.title[lang],
+        branch: p.branch,
+        duration: p.duration?.[lang],
+        text: p.text,
+      })),
+    },
     category: entry.category,
   };
 }

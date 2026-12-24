@@ -6,6 +6,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import CarouselDots from "@/components/ui/CarouselDots";
 import { carouselArrowClass, useCarousel } from "@/components/ui/useCarousel";
 import AnimatedSection from "./AnimatedSection";
+import type { GalleryShape } from "@/types/project";
 
 interface ProjectGalleryProps {
   labels: { left: string; right: string; enlarge: string; close: string };
@@ -16,8 +17,8 @@ interface ProjectGalleryProps {
   captions?: string[];
   /** Versión de cada imagen para el modo oscuro (mismo orden). Se elige con CSS, sin JavaScript. */
   imagesDark?: string[];
-  /** "phone": capturas verticales de móvil, en tarjetas más estrechas. */
-  shape?: "wide" | "phone";
+  /** "phone": capturas verticales de móvil; "tall": casi cuadradas (1080×1240). Las dos, tres por fila en PC. */
+  shape?: GalleryShape;
 }
 
 export default function ProjectGallery({
@@ -30,6 +31,9 @@ export default function ProjectGallery({
   shape = "wide",
 }: ProjectGalleryProps) {
   const phone = shape === "phone";
+  const narrow = shape === "phone" || shape === "tall";
+  const size = { wide: [1600, 900], phone: [412, 860], tall: [1080, 1240] }[shape];
+  const aspect = { wide: "aspect-video", phone: "aspect-[412/860]", tall: "aspect-[27/31]" }[shape];
   // Imagen ampliada: un <dialog> nativo (Esc lo cierra y atrapa el foco)
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
@@ -78,19 +82,19 @@ export default function ProjectGallery({
                 <figure
                   key={image}
                   // flex-none y w-[calc...] obligan a que midan exactamente la mitad y no se estiren
-                  className={`group relative flex-none ${phone ? "w-[70%] sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)]" : "w-[85%] md:w-[calc(50%-0.75rem)]"} snap-start flex flex-col rounded-xl border border-line bg-surface/60 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-surface shadow-lg`}
+                  className={`group relative flex-none ${narrow ? `${phone ? "w-[70%]" : "w-[80%]"} sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)]` : "w-[85%] md:w-[calc(50%-0.75rem)]"} snap-start flex flex-col rounded-xl border border-line bg-surface/60 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-surface shadow-lg`}
                 >
                   <button
                     type="button"
                     onClick={() => show(i)}
                     aria-label={`${labels.enlarge}: ${imageName}`}
-                    className={`relative w-full ${phone ? "aspect-[412/860]" : "aspect-video"} p-4 flex items-center justify-center bg-gradient-to-br from-surface-2/80 to-surface-2/30 cursor-zoom-in`}
+                    className={`relative w-full ${aspect} p-4 flex items-center justify-center bg-gradient-to-br from-surface-2/80 to-surface-2/30 cursor-zoom-in`}
                   >
                     <Image
                       src={image}
                       alt={`${title} - ${imageName}`}
-                      width={phone ? 412 : 1600}
-                      height={phone ? 860 : 900}
+                      width={size[0]}
+                      height={size[1]}
                       loading="lazy"
                       className={`w-full h-full object-contain rounded-md transition-transform duration-500 group-hover:scale-105 drop-shadow-2xl ${imagesDark?.[i] ? "dark:hidden" : ""}`}
                     />

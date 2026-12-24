@@ -8,6 +8,8 @@ import ProjectFeatures from "@/components/projects/detail/ProjectFeatures";
 import ProjectArchitecture from "@/components/projects/detail/ProjectArchitecture";
 import ProjectGallery from "@/components/projects/detail/ProjectGallery";
 import ProjectVideo from "@/components/projects/detail/ProjectVideo";
+import ProjectVideos from "@/components/projects/detail/ProjectVideos";
+import ProjectPrompts from "@/components/projects/detail/ProjectPrompts";
 import ProjectSections from "@/components/projects/detail/ProjectSections";
 import SevenRingsDiagram from "@/components/projects/diagrams/SevenRingsDiagram";
 import ProjectTechStack from "@/components/projects/detail/ProjectTechStack";
@@ -72,6 +74,19 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
 
         {project.architecture && <ProjectArchitecture title={t.architecture} architecture={project.architecture} />}
 
+        {project.prompts && (
+          <ProjectPrompts
+            title={t.prompts}
+            intro={project.prompts.intro}
+            branchLabel={t.branch}
+            prompts={project.prompts.items}
+          />
+        )}
+
+        {project.videos && (
+          <ProjectVideos title={t.videos} alt={project.title} videos={project.videos} firstWide />
+        )}
+
         {project.video && (
           <ProjectVideo title={t.video} alt={`${project.title} · ${t.video}`} {...project.video} />
         )}
@@ -87,6 +102,18 @@ export default async function ProjectDetailPage({ params }: PageProps<"/[lang]/p
             shape={project.imageShape}
           />
         )}
+
+        {project.galleries?.map((g) => (
+          <ProjectGallery
+            key={g.title}
+            sectionTitle={g.title}
+            labels={{ left: tp.scrollLeft, right: tp.scrollRight, enlarge: tp.enlarge, close: tp.close }}
+            title={project.title}
+            images={g.images}
+            captions={g.captions}
+            shape={g.shape}
+          />
+        ))}
 
         <ProjectTechStack title={t.techStack} technologies={project.technologies} />
       </div>

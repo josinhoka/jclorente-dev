@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/projects/bomberman", destination: "/projects/fuse-maze", permanent: true },
       { source: "/en/projects/bomberman", destination: "/en/projects/fuse-maze", permanent: true },
+      { source: "/projects/frogger", destination: "/projects/froggy", permanent: true },
+      { source: "/en/projects/frogger", destination: "/en/projects/froggy", permanent: true },
     ];
   },
 };

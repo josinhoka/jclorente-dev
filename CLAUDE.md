@@ -50,7 +50,9 @@ oscuro, español e inglés).
   - Campos opcionales para casos prácticos: `sections` (apartados en markdown), `diagram` (componente en
     `components/projects/diagrams/`), `video` (mp4 H.264 en bucle), `images` + `captions` (pies de foto),
     `imagesDark` (versión oscura de cada imagen; se elige con CSS), `imageShape: "phone"` (capturas de móvil),
-    `status`, `private` + `privateNote`, `hidden` (lo oculta sin borrarlo).
+    `status`, `private` + `privateNote`, `hidden` (lo oculta sin borrarlo), `videos` (varios vídeos con pie),
+    `galleries` (varias galerías con título; forma `wide`, `phone` o `tall`) y `prompts` (prompts usados con IA,
+    plegados y tal cual se escribieron). Los apartados admiten tablas (remark-gfm) e imágenes.
   - Orden: `getProjects` ordena por año (de más reciente a más antiguo) y desempata con el orden del array.
   - La portada enseña los 4 primeros con `featured: true`. Las categorías están en `data/projectCategories.ts`.
   - Imágenes en `public/images/projects/<slug>/`, en webp (las de pixel art, sin pérdida).
